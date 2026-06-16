@@ -3,12 +3,12 @@ export const siteConfig = {
   title: "AI/ML Research Engineer",
   availability: [
     "I'll be at ICML 2026 in Seoul 🇰🇷. If you're there too, let's connect!",
-    "btw, I'm looking for a job :)",
+    "btw, I'm open to work :)",
   ],
   description: "Portfolio website of Ido Pinto",
   accentColor: "#475569",
-  profileImage: "/ido_pinto_profile.png",
-  resume: "/ido_pinto_cv.pdf",
+  profileImage: "ido_pinto_profile.png",
+  resume: "ido_pinto_cv.pdf",
   social: {
     email: "idop89@gmail.com",
     linkedin: "https://linkedin.com/in/idopinto",
