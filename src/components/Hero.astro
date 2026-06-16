@@ -130,7 +130,20 @@ import { siteConfig } from "../config";
       stroke-width={0}></rect>
   </svg>
   <div class="h-full mx-auto p-8 sm:p-12 md:p-24 flex items-center">
-    <div>
+    <div class="flex flex-col md:flex-row items-center md:items-center gap-8 md:gap-12 lg:gap-16 w-full max-w-7xl">
+      {
+        siteConfig.profileImage && (
+          <div class="flex-shrink-0 animate-fade-in">
+            <img
+              src={siteConfig.profileImage}
+              alt={`${siteConfig.name} profile photo`}
+              class="w-36 h-36 sm:w-44 sm:h-44 md:w-52 md:h-52 lg:w-60 lg:h-60 rounded-full object-cover border-4 border-white shadow-xl"
+              style={`box-shadow: 0 20px 40px ${siteConfig.accentColor}30`}
+            />
+          </div>
+        )
+      }
+      <div>
       <h2
         class="text-pretty text-xl sm:text-2xl md:text-5xl font-bold tracking-tight text-gray-700 animate-fade-in"
       >
@@ -148,6 +161,45 @@ import { siteConfig } from "../config";
       >
         {siteConfig.title}
       </p>
+      {
+        siteConfig.availability && (
+          <p
+            class="mt-3 sm:mt-4 md:mt-5 text-pretty text-sm sm:text-base md:text-lg font-medium animate-fade-in animation-delay-400"
+            style={{ color: siteConfig.accentColor }}
+          >
+            {siteConfig.availability.map((line) => (
+              <span class="block">{line}</span>
+            ))}
+          </p>
+        )
+      }
+      {
+        siteConfig.resume && (
+          <a
+            href={siteConfig.resume}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="inline-flex items-center gap-2 mt-5 sm:mt-6 md:mt-8 px-4 py-2 sm:px-5 sm:py-2.5 rounded-lg text-sm sm:text-base font-semibold text-white transition-all duration-300 hover:opacity-90 animate-fade-in animation-delay-600"
+            style={{ backgroundColor: siteConfig.accentColor }}
+          >
+            View resume
+            <svg
+              class="w-4 h-4"
+              fill="none"
+              stroke="currentColor"
+              viewBox="0 0 24 24"
+            >
+              <path
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                stroke-width="2"
+                d="M7 17L17 7M17 7H7M17 7V17"
+              />
+            </svg>
+          </a>
+        )
+      }
+      </div>
     </div>
   </div>
   <div
@@ -213,12 +265,12 @@ import { siteConfig } from "../config";
       )
     }
     {
-      siteConfig.social?.twitter && (
+      siteConfig.social?.huggingface && (
         <a
-          href={siteConfig.social.twitter}
+          href={siteConfig.social.huggingface}
           target="_blank"
           rel="noopener noreferrer"
-          aria-label="Twitter"
+          aria-label="Hugging Face"
           class="transition-colors duration-300 hover:text-[var(--accent-color)]"
         >
           <svg
@@ -226,18 +278,10 @@ import { siteConfig } from "../config";
             width="24"
             height="24"
             viewBox="0 0 24 24"
-            fill="none"
-            stroke="currentColor"
-            stroke-width="2"
-            stroke-linecap="round"
-            stroke-linejoin="round"
+            fill="currentColor"
             class="h-6 w-6 sm:h-7 sm:w-7 md:h-8 md:w-8"
           >
-            <>
-              <path stroke="none" d="M0 0h24v24H0z" fill="none" />
-              <path d="M4 4l11.733 16h4.267l-11.733 -16z" />
-              <path d="M4 20l6.768 -6.768m2.46 -2.46l6.772 -6.772" />
-            </>
+            <path d="M12 0C5.373 0 0 5.373 0 12c0 6.627 5.373 12 12 12s12-5.373 12-12C24 5.373 18.627 0 12 0zm0 2.4c5.302 0 9.6 4.298 9.6 9.6 0 5.302-4.298 9.6-9.6 9.6S2.4 17.302 2.4 12 6.698 2.4 12 2.4zM8.4 9.6a1.2 1.2 0 100 2.4 1.2 1.2 0 000-2.4zm7.2 0a1.2 1.2 0 100 2.4 1.2 1.2 0 000-2.4zM7.8 14.4c.96 1.44 2.64 2.4 4.2 2.4s3.24-.96 4.2-2.4c.24-.36.72-.48 1.08-.24.36.24.48.72.24 1.08-1.2 1.8-3.24 3-5.52 3s-4.32-1.2-5.52-3c-.24-.36-.12-.84.24-1.08.36-.24.84-.12 1.08.24z" />
           </svg>
         </a>
       )

@@ -3,7 +3,9 @@ import Header from "../components/Header.astro";
 import Hero from "../components/Hero.astro";
 import About from "../components/About.astro";
 import Projects from "../components/Projects.astro";
+import Publications from "../components/Publications.astro";
 import Experience from "../components/Experience.astro";
+import Skills from "../components/Skills.astro";
 import Education from "../components/Education.astro";
 import Footer from "../components/Footer.astro";
 import { siteConfig } from "../config";
@@ -30,9 +32,11 @@ import "../styles/global.css";
     <section>
       <Hero />
       <About />
+      <Education />
+      <Publications />
       <Projects />
       <Experience />
-      <Education />
+      <Skills />
     </section>
     <Footer />
   </body>

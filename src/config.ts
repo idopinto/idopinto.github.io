@@ -1,92 +1,174 @@
 export const siteConfig = {
-  name: "Ryan Fitzgerald",
-  title: "Senior Software Engineer",
-  description: "Portfolio website of Ryan Fitzgerald",
-  accentColor: "#1d4ed8",
+  name: "Ido Pinto",
+  title: "AI/ML Research Engineer",
+  availability: [
+    "I'll be at ICML 2026 in Seoul 🇰🇷. If you're there too, let's connect!",
+    "btw, I'm looking for a job :)",
+  ],
+  description: "Portfolio website of Ido Pinto",
+  accentColor: "#475569",
+  profileImage: "/ido_pinto_profile.png",
+  resume: "/ido_pinto_cv.pdf",
   social: {
-    email: "your-email@example.com",
-    linkedin: "https://linkedin.com/in/yourprofile",
-    twitter: "https://x.com/rfitzio",
-    github: "https://github.com/RyanFitzgerald",
+    email: "idop89@gmail.com",
+    linkedin: "https://linkedin.com/in/idopinto",
+    github: "https://github.com/idopinto",
+    huggingface: "https://huggingface.co/idopinto",
   },
-  aboutMe:
-    "Lorem ipsum dolor sit amet, consectetur adipisicing elit. Rem quos asperiores nihil consequatur tempore cupiditate architecto natus commodi corrupti quas quasi facere est, dignissimos odit nam veniam sapiente ut, vitae eligendi ipsum dolor, nostrum ullam impedit! Corrupti ratione mollitia temporibus necessitatibus, consectetur reiciendis recusandae id, dolorum quaerat, vero pariatur. Ratione!",
-  skills: ["Javascript", "React", "Node.js", "Python", "AWS", "Docker"],
+  aboutMe: [
+    "M.Sc. in CS from HUJI, advised by Prof. Guy Katz. I work on neuro-symbolic AI, specifically LLMs for program verification.",
+    "Through my research I've gotten hands-on with the full ML lifecycle. I built a scalable data pipeline for loop invariant generation (accepted @ ICML!) and observable training and eval harnesses.",
+    "These days I'm most into LLM inference optimization and building reliable and useful AI agents. I like bridging research to production, turning ideas that work in a notebook into systems that actually ship.",
+  ],
+  skillCategories: [
+    {
+      label: "AI / ML",
+      subcategories: [
+        {
+          label: "LLMs & Inference",
+          skills: [
+            "Transformers",
+            "vLLM",
+            "OpenAI API",
+            "Hugging Face Hub",
+          ],
+        },
+        {
+          label: "Training & Fine-Tuning",
+          skills: ["PyTorch", "TRL", "PEFT", "Unsloth"],
+        },
+        {
+          label: "Agents",
+          skills: ["OpenAI Agents SDK", "DSPy"],
+        },
+        {
+          label: "NLP & Retrieval",
+          skills: [
+            "spaCy",
+            "SciSpaCy",
+            "sentence-transformers",
+            "NLTK",
+            "FAISS",
+          ],
+        },
+        {
+          label: "Data & Evaluation",
+          skills: [
+            "NumPy",
+            "Pandas",
+            "SciPy",
+            "scikit-learn",
+            "OpenCV",
+            "Hugging Face Datasets",
+          ],
+        },
+        {
+          label: "Experiment Tracking",
+          skills: ["W&B", "Weave"],
+        },
+      ],
+    },
+    {
+      label: "Languages",
+      skills: ["Python", "C", "C++", "Java", "SQL"],
+    },
+    {
+      label: "Tools",
+      skills: [
+        "Git",
+        "Linux",
+        "Bash",
+        "Docker",
+        "Slurm",
+        "Hydra",
+        "Jupyter",
+        "Z3",
+        "pytest",
+      ],
+    },
+  ],
+  publications: [
+    {
+      title:
+        "Not All Invariants Are Equal: Curating Training Data to Accelerate Program Verification with SLMs",
+      authors:
+        "Ido Pinto, Yizhak Yisrael Elboher, Haoze Wu, Nina Narodytska, Guy Katz",
+      venue: "ICML 2026 (Poster)",
+      description:
+        "Introduces WONDA, a data curation pipeline that refines noisy verifier-generated invariants via AST-based normalization and LLM-driven rewriting. Fine-tuning SLMs on this curated data doubles invariant correctness and verified speedup rates; a 4B model matches GPT-OSS-120B utility and approaches GPT-5.2.",
+      links: {
+        paper: "https://arxiv.org/abs/2603.15510",
+        code: "https://github.com/idopinto/wonda",
+        models: "https://huggingface.co/collections/idopinto/wonda-models",
+        data: "https://huggingface.co/collections/idopinto/wonda-datasets",
+      },
+    },
+  ],
   projects: [
     {
-      name: "AI Dev Roundup Newsletter",
+      name: "Verifier-in-the-Loop LLM Agents for Code Repair",
       description:
-        "One concise email. Five minutes. Every Tuesday. Essential AI news & trends, production-ready libraries, powerful AI tools, and real-world code examples",
-      link: "https://aidevroundup.com/?ref=devportfolio",
-      skills: ["React", "Node.js", "AWS"],
+        "Designed an iterative repair agent pairing a reasoning LLM with a formal verifier on 497 unverified Dafny programs from DafnyBench. Found counterexamples alone did not improve overall repair rates, but combining runs with and without them reached 62.4% (+8 points over either approach).",
+      links: {
+        code: "https://github.com/idopinto/dafny-agent",
+        report:
+          "https://github.com/idopinto/dafny-agent/blob/master/dafny_agent_lab_report.pdf",
+        data: "https://huggingface.co/datasets/idopinto/filtered-dafnybench",
+      },
     },
     {
-      name: "Chrome Extension Mastery: Build Full-Stack Extensions with React & Node.js",
+      name: "BioAspire",
       description:
-        "Master the art of building production-ready, full-stack Chrome Extensions using modern web technologies and best practices",
-      link: "https://fullstackextensions.com/?ref=devportfolio",
-      skills: ["React", "Node.js", "AWS"],
+        "Extended the ASPIRE document similarity framework on biomedical retrieval benchmarks. Fine-tuned ModernBERT and gte-Qwen2-1.5B with co-citation contrastive learning and BioNER-based augmentation via ScispaCy and UMLS entity linking.",
+      links: {
+        code: "https://github.com/idopinto/BioAspire",
+        report: "https://github.com/idopinto/BioAspire-paper",
+        models: "https://huggingface.co/collections/idopinto/bioaspire",
+      },
     },
     {
-      name: "ExtensionKit",
+      name: "DM-ICCL",
       description:
-        "Kit to jump-start your Chrome extension projects with a variety of battle-tested starter templates & examples",
-      link: "https://extensionkit.io/?ref=devportfolio",
-      skills: ["React", "Node.js", "AWS"],
+        "Novel in-context learning framework combining curriculum learning with semantic similarity retrieval. Categorized demonstrations by difficulty via a diagnostic pipeline, achieving 5.5% accuracy gains on MCQA benchmarks across Llama-3, Gemma-2, and Phi-3.5.",
+      links: {
+        code: "https://github.com/imri-sh/DM-ICCL",
+        report: "https://github.com/imri-sh/DM-ICCL/blob/main/report.pdf",
+      },
     },
   ],
   experience: [
     {
-      company: "Tech Company",
-      title: "Senior Software Engineer",
-      dateRange: "Jan 2022 - Present",
+      company: "The Hebrew University of Jerusalem",
+      title: "Teaching Assistant (Grader)",
+      dateRange: "Oct 2024 - Apr 2026",
       bullets: [
-        "Led development of microservices architecture serving 1M+ users",
-        "Reduced API response times by 40% through optimization",
-        "Mentored team of 5 junior developers",
-      ],
-    },
-    {
-      company: "Startup Inc",
-      title: "Full Stack Developer",
-      dateRange: "Jun 2020 - Dec 2021",
-      bullets: [
-        "Built and launched MVP product from scratch using React and Node.js",
-        "Implemented CI/CD pipeline reducing deployment time by 60%",
-        "Collaborated with product team to define technical requirements",
-      ],
-    },
-    {
-      company: "Digital Agency",
-      title: "Frontend Developer",
-      dateRange: "Aug 2018 - May 2020",
-      bullets: [
-        "Developed responsive web applications for 20+ clients",
-        "Improved site performance scores by 35% on average",
-        "Introduced modern JavaScript frameworks to legacy codebases",
+        {
+          text: "Evaluated student assignments and exams and handled grade rebuttals across three semesters",
+          subbullets: [
+            "Object-Oriented Programming (Fall 2024)",
+            "Machine Learning (Spring 2025)",
+            "Software Engineering & Communication Networks (Fall 2025)",
+          ],
+        },
       ],
     },
   ],
   education: [
     {
-      school: "University Name",
-      degree: "Bachelor of Science in Computer Science",
-      dateRange: "2014 - 2018",
+      school: "The Hebrew University of Jerusalem",
+      degree: "Master of Science in Computer Science",
+      dateRange: "Mar 2024 - Jul 2026",
       achievements: [
-        "Graduated Magna Cum Laude with 3.8 GPA",
-        "Dean's List all semesters",
-        "President of Computer Science Club",
+        "Advised by Prof. Guy Katz; GPA 97.7 (Cum Laude)",
+        "First author of \"Not All Invariants Are Equal\" accepted for poster presentation @ ICML (Seoul, July 2026)",
+        "Delivered oral presentation of thesis research @ the RobustifAI Consortium (Siemens, Belgium, Feb 2026)",
       ],
     },
     {
-      school: "Online Platform",
-      degree: "Full Stack Development Certificate",
-      dateRange: "2019",
-      achievements: [
-        "Completed 500+ hours of coursework",
-        "Built 10+ portfolio projects",
-        "Specialized in React and Node.js",
-      ],
+      school: "The Hebrew University of Jerusalem",
+      degree: "Bachelor of Science in Computer Science",
+      dateRange: "Oct 2020 - Mar 2024",
+      achievements: ["GPA 87.2"],
     },
   ],
 };

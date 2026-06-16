@@ -53,14 +53,37 @@ const hasExperience = siteConfig.experience && siteConfig.experience.length > 0;
                     </div>
 
                     <ul class="space-y-2">
-                      {exp.bullets.map((bullet) => (
-                        <li class="flex items-start">
-                          <span class="inline-block w-1.5 h-1.5 rounded-full bg-gray-400 mt-2 mr-3 flex-shrink-0" />
-                          <span class="text-sm sm:text-base text-gray-600">
-                            {bullet}
-                          </span>
-                        </li>
-                      ))}
+                      {exp.bullets.map((bullet) => {
+                        const text =
+                          typeof bullet === "string" ? bullet : bullet.text;
+                        const subbullets =
+                          typeof bullet === "string"
+                            ? undefined
+                            : bullet.subbullets;
+
+                        return (
+                          <li class="flex flex-col">
+                            <div class="flex items-start">
+                              <span class="inline-block w-1.5 h-1.5 rounded-full bg-gray-400 mt-2 mr-3 flex-shrink-0" />
+                              <span class="text-sm sm:text-base text-gray-600">
+                                {text}
+                              </span>
+                            </div>
+                            {subbullets && subbullets.length > 0 && (
+                              <ul class="mt-2 ml-6 space-y-1.5">
+                                {subbullets.map((subbullet) => (
+                                  <li class="flex items-start">
+                                    <span class="inline-block w-1 h-1 rounded-full bg-gray-300 mt-2.5 mr-3 flex-shrink-0" />
+                                    <span class="text-sm sm:text-base text-gray-500">
+                                      {subbullet}
+                                    </span>
+                                  </li>
+                                ))}
+                              </ul>
+                            )}
+                          </li>
+                        );
+                      })}
                     </ul>
                   </div>
                 </div>
