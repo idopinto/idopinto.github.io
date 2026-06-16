@@ -11,7 +11,7 @@ export const siteConfig = {
   resume: "ido_pinto_cv.pdf",
   social: {
     email: "idop89@gmail.com",
-    linkedin: "https://linkedin.com/in/idopinto",
+    linkedin: "https://linkedin.com/in/ido-pinto",
     github: "https://github.com/idopinto",
     huggingface: "https://huggingface.co/idopinto",
   },
