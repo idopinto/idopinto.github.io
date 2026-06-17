@@ -25,6 +25,25 @@ export const siteConfig = {
       label: "AI / ML",
       subcategories: [
         {
+          label: "ML & Data",
+          skills: [
+            "NumPy",
+            "Pandas",
+            "SciPy",
+            "scikit-learn",
+          ],
+        },
+        {
+          label: "NLP & Retrieval",
+          skills: [
+            "spaCy",
+            "SciSpaCy",
+            "sentence-transformers",
+            "NLTK",
+            "FAISS",
+          ],
+        },
+        {
           label: "LLMs & Inference",
           skills: [
             "Transformers",
@@ -42,29 +61,12 @@ export const siteConfig = {
           skills: ["OpenAI Agents SDK", "DSPy"],
         },
         {
-          label: "NLP & Retrieval",
-          skills: [
-            "spaCy",
-            "SciSpaCy",
-            "sentence-transformers",
-            "NLTK",
-            "FAISS",
-          ],
-        },
-        {
-          label: "Data & Evaluation",
-          skills: [
-            "NumPy",
-            "Pandas",
-            "SciPy",
-            "scikit-learn",
-            "OpenCV",
-            "Hugging Face Datasets",
-          ],
-        },
-        {
           label: "Experiment Tracking",
           skills: ["W&B", "Weave"],
+        },
+        {
+          label: "Computer Vision",
+          skills: ["OpenCV", "Image Processing"],
         },
       ],
     },
@@ -83,7 +85,6 @@ export const siteConfig = {
         "Hydra",
         "Jupyter",
         "Z3",
-        "pytest",
       ],
     },
   ],
@@ -169,6 +170,16 @@ export const siteConfig = {
       degree: "Bachelor of Science in Computer Science",
       dateRange: "Oct 2020 - Mar 2024",
       achievements: ["GPA 87.2"],
+      coursework: [
+        "Data Structures and Algorithms",
+        "Operating Systems",
+        "Communication Networks",
+        "Object-Oriented Programming",
+        "Machine Learning",
+        "Bayesian Machine Learning",
+        "Natural Language Processing",
+        "Image Processing",
+      ],
     },
   ],
 };
