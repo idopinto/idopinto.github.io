@@ -16,8 +16,8 @@ export const siteConfig = {
     huggingface: "https://huggingface.co/idopinto",
   },
   aboutMe: [
-    "M.Sc. in CS from HUJI, advised by Prof. Guy Katz. I work on neuro-symbolic AI, specifically LLMs for program verification.",
-    "Through my research I've gotten hands-on with the full ML lifecycle. I built a scalable data pipeline for loop invariant generation (accepted @ ICML!) and observable training and eval harnesses.",
+    "M.Sc. in CS from HUJI, advised by Prof. Guy Katz. Interested in AI, ML and LLMs and their applications for formal methods and program verification.",
+    "Through my research I've gotten hands-on with the full ML lifecycle. I built a scalable data pipeline for loop invariant generation (accepted @ ICML!). I care a lot about evals, observability and reproducability. ",
     "These days I'm most into LLM inference optimization and building reliable and useful AI agents. I like bridging research to production, turning ideas that work in a notebook into systems that actually ship.",
   ],
   skillCategories: [
