@@ -164,6 +164,13 @@ export const siteConfig = {
         "First author of \"Not All Invariants Are Equal\" accepted for poster presentation @ ICML (Seoul, July 2026)",
         "Delivered oral presentation of thesis research @ the RobustifAI Consortium (Siemens, Belgium, Feb 2026)",
       ],
+      coursework: [
+        "Advanced Machine Learning",
+        "Bayesian Machine Learning",
+        "Advanced Natural Language Processing",
+        "Information Theory",
+        "Deep Learning & NLP for Accelerating Science "
+      ],
     },
     {
       school: "The Hebrew University of Jerusalem",
@@ -171,12 +178,12 @@ export const siteConfig = {
       dateRange: "Oct 2020 - Mar 2024",
       achievements: ["GPA 87.2"],
       coursework: [
-        "Data Structures and Algorithms",
+        "Probability & Statistics",
+        "Data Structures & Algorithms",
         "Operating Systems",
         "Communication Networks",
         "Object-Oriented Programming",
         "Machine Learning",
-        "Bayesian Machine Learning",
         "Natural Language Processing",
         "Image Processing",
       ],
