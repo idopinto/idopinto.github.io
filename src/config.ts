@@ -141,7 +141,7 @@ export const siteConfig = {
     {
       company: "The Hebrew University of Jerusalem",
       title: "Teaching Assistant (Grader)",
-      dateRange: "Oct 2024 - Apr 2026",
+      dateRange: "2024 - 2026",
       bullets: [
         {
           text: "Evaluated student assignments and exams and handled grade rebuttals across three semesters",
@@ -158,7 +158,7 @@ export const siteConfig = {
     {
       school: "The Hebrew University of Jerusalem",
       degree: "Master of Science in Computer Science",
-      dateRange: "Mar 2024 - Jul 2026",
+      dateRange: "2024 - 2026",
       achievements: [
         "Advised by Prof. Guy Katz; GPA 97.7 (Cum Laude)",
         "First author of \"Not All Invariants Are Equal\" accepted for poster presentation @ ICML (Seoul, July 2026)",
@@ -175,7 +175,7 @@ export const siteConfig = {
     {
       school: "The Hebrew University of Jerusalem",
       degree: "Bachelor of Science in Computer Science",
-      dateRange: "Oct 2020 - Mar 2024",
+      dateRange: "2020 - 2024",
       achievements: ["GPA 87.2"],
       coursework: [
         "Probability & Statistics",
