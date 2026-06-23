@@ -67,6 +67,29 @@ const hasPublications =
                         </svg>
                       </a>
                     )}
+                    {publication.links.projectPage && (
+                      <a
+                        href={publication.links.projectPage}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        class="inline-flex items-center gap-1.5 px-3 py-1.5 sm:px-4 sm:py-2 bg-gray-100 text-gray-800 rounded-md sm:rounded-lg text-xs sm:text-sm font-medium hover:bg-gray-200 transition-colors duration-200"
+                      >
+                        Project Page
+                        <svg
+                          class="w-3.5 h-3.5"
+                          fill="none"
+                          stroke="currentColor"
+                          viewBox="0 0 24 24"
+                        >
+                          <path
+                            stroke-linecap="round"
+                            stroke-linejoin="round"
+                            stroke-width="2"
+                            d="M7 17L17 7M17 7H7M17 7V17"
+                          />
+                        </svg>
+                      </a>
+                    )}
                     {publication.links.code && (
                       <a
                         href={publication.links.code}

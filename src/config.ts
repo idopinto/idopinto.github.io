@@ -99,6 +99,7 @@ export const siteConfig = {
         "Introduces WONDA, a data curation pipeline that refines noisy verifier-generated invariants via AST-based normalization and LLM-driven rewriting. Fine-tuning SLMs on this curated data doubles invariant correctness and verified speedup rates; a 4B model matches GPT-OSS-120B utility and approaches GPT-5.2.",
       links: {
         paper: "https://arxiv.org/abs/2603.15510",
+        projectPage: "https://idopinto.github.io/wonda-project-page/",
         code: "https://github.com/idopinto/wonda",
         models: "https://huggingface.co/collections/idopinto/wonda-models",
         data: "https://huggingface.co/collections/idopinto/wonda-datasets",
