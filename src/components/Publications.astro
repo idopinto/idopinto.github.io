@@ -15,73 +15,65 @@ const linkLabels: Record<string, string> = {
 {
   hasPublications && (
     <section id="publications" class="p-8 sm:p-12 md:p-16 lg:p-24">
-      <div>
-        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-16 items-start">
-          <div class="lg:col-span-4">
-            <h2 class="text-3xl sm:text-4xl md:text-5xl xl:text-7xl font-bold text-gray-900">
-              Publications
-            </h2>
-            <div
-              class="w-[75px] h-[5px] mt-2 rounded-full"
-              style={`background-color: ${siteConfig.accentColor}`}
-            />
-          </div>
+      <div class="max-w-5xl">
+        <h2 class="text-3xl sm:text-4xl md:text-5xl font-bold text-gray-900">
+          Publications
+        </h2>
+        <div
+          class="w-[75px] h-[5px] mt-2 rounded-full"
+          style={`background-color: ${siteConfig.accentColor}`}
+        />
 
-          <div class="lg:col-span-8">
-            <div class="space-y-8">
-              {siteConfig.publications.map((publication) => {
-                const links = Object.entries(publication.links).filter(
-                  ([, href]) => href,
-                );
+        <div class="mt-8 sm:mt-10 space-y-6">
+          {siteConfig.publications.map((publication) => {
+            const links = Object.entries(publication.links).filter(
+              ([, href]) => href,
+            );
 
-                return (
-                  <div class="group relative block p-4 sm:p-6 md:p-8 bg-gray-50 rounded-xl sm:rounded-2xl border border-gray-200">
-                    <div class="space-y-3">
-                      <span class="text-xs sm:text-sm font-medium text-gray-500">
-                        {publication.venue}
+            return (
+              <article class="rounded-xl sm:rounded-2xl border border-gray-200 bg-gray-50 p-4 sm:p-6 md:p-8">
+                <p class="text-xs sm:text-sm font-medium text-gray-500">
+                  {publication.venue}
+                </p>
+
+                <h3 class="mt-2 text-lg sm:text-xl font-bold text-gray-900 leading-snug break-words">
+                  {publication.title}
+                </h3>
+
+                <p class="mt-3 text-sm sm:text-base text-gray-600 leading-relaxed break-words">
+                  {publication.authors}
+                </p>
+
+                {publication.description && (
+                  <p class="mt-3 text-sm sm:text-base text-gray-600 leading-relaxed">
+                    {publication.description}
+                  </p>
+                )}
+
+                {links.length > 0 && (
+                  <div class="mt-4 flex flex-wrap items-center gap-y-1 text-sm sm:text-base">
+                    {links.map(([key, href], index) => (
+                      <span class="inline-flex items-center">
+                        {index > 0 && (
+                          <span class="text-gray-300 px-2" aria-hidden="true">
+                            ·
+                          </span>
+                        )}
+                        <a
+                          href={href}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          class="font-medium text-gray-900 hover:underline underline-offset-4 transition-colors duration-200"
+                        >
+                          {linkLabels[key] ?? key}
+                        </a>
                       </span>
-
-                      <h3 class="text-xl sm:text-2xl font-bold text-gray-900 leading-snug">
-                        {publication.title}
-                      </h3>
-
-                      <p class="text-sm sm:text-base text-gray-600 leading-relaxed">
-                        {publication.authors}
-                      </p>
-
-                      {publication.description && (
-                        <p class="text-sm sm:text-base text-gray-600 leading-relaxed">
-                          {publication.description}
-                        </p>
-                      )}
-
-                      {links.length > 0 && (
-                        <div class="flex flex-wrap items-center gap-y-1 pt-1 text-sm sm:text-base">
-                          {links.map(([key, href], index) => (
-                            <span class="inline-flex items-center">
-                              {index > 0 && (
-                                <span class="text-gray-300 px-2" aria-hidden="true">
-                                  ·
-                                </span>
-                              )}
-                              <a
-                                href={href}
-                                target="_blank"
-                                rel="noopener noreferrer"
-                                class="font-medium text-gray-900 hover:underline underline-offset-4 transition-colors duration-200"
-                              >
-                                {linkLabels[key] ?? key}
-                              </a>
-                            </span>
-                          ))}
-                        </div>
-                      )}
-                    </div>
+                    ))}
                   </div>
-                );
-              })}
-            </div>
-          </div>
+                )}
+              </article>
+            );
+          })}
         </div>
       </div>
     </section>
