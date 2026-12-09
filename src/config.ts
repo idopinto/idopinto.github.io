@@ -128,9 +128,7 @@ export const siteConfig = {
       description:
         "Designed an iterative repair agent pairing a reasoning LLM with a formal verifier on 497 unverified Dafny programs from DafnyBench. Found counterexamples alone did not improve overall repair rates, but combining runs with and without them reached 62.4% (+8 points over either approach).",
       links: {
-        code: "https://github.com/idopinto/dafny-agent",
-        report:
-          "https://github.com/idopinto/dafny-agent/blob/master/dafny_agent_lab_report.pdf",
+        report: "https://idopinto.github.io/dafny_agent_lab_report.pdf",
         data: "https://huggingface.co/datasets/idopinto/filtered-dafnybench",
       },
     },
