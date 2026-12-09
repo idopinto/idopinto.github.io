@@ -138,6 +138,17 @@ export const siteConfig = {
   ],
   experience: [
     {
+      company: "The Hebrew University of Jerusalem · with VMware Research",
+      title: "Graduate Researcher (M.Sc. Thesis), Prof. Guy Katz's lab",
+      dateRange: "2024 - 2026",
+      bullets: [
+        "Led an LLMs-for-program-verification project end-to-end with VMware Research, from data pipeline to training, evaluation and an ICML 2026 paper.",
+        "Built WONDA, a data curation pipeline (AST-based normalization, LLM-based invariant simplification, formal checks) producing 7,284 high-quality training examples.",
+        "Fine-tuned small language models: on hard InvBench cases, Qwen3-14B matched GPT-5.2 and Qwen3-4B matched GPT-OSS-120B in end-to-end verification time.",
+        "Built a verifier-in-the-loop LLM agent for Dafny code repair, reaching 62.4% on 497 DafnyBench programs.",
+      ],
+    },
+    {
       company: "The Hebrew University of Jerusalem",
       title: "Teaching Assistant (Grader)",
       dateRange: "2024 - 2026",
