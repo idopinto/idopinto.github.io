@@ -138,7 +138,7 @@ export const siteConfig = {
         "Extended the ASPIRE document similarity framework on biomedical retrieval benchmarks. Fine-tuned ModernBERT and gte-Qwen2-1.5B with co-citation contrastive learning and BioNER-based augmentation via ScispaCy and UMLS entity linking.",
       links: {
         code: "https://github.com/idopinto/BioAspire",
-        report: "https://github.com/idopinto/BioAspire-paper",
+        report: "https://idopinto.github.io/BioAspire-NLP-Lab-Report.pdf",
         models: "https://huggingface.co/collections/idopinto/bioaspire",
       },
     },
