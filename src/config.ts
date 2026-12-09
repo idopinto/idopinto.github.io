@@ -88,6 +88,32 @@ export const siteConfig = {
       ],
     },
   ],
+  talks: [
+    {
+      title: "Accelerating Program Verification with Small Language Models",
+      venue: "Code-Maven (online, Zoom)",
+      date: "Dec 2026",
+      type: "Upcoming talk",
+      links: [{ label: "Register", href: "https://luma.com/doaes6za" }],
+    },
+    {
+      title: "Not All Invariants Are Equal: Curating Training Data to Accelerate Program Verification with SLMs",
+      venue: "ICML 2026, Seoul",
+      date: "Jul 2026",
+      type: "Poster",
+      links: [
+        { label: "ICML page", href: "https://icml.cc/virtual/2026/poster/62571" },
+        { label: "Poster", href: "https://icml.cc/media/PosterPDFs/ICML%202026/62571.png?t=1784624842.54576" },
+      ],
+    },
+    {
+      title: "Thesis research: LLMs for program verification",
+      venue: "RobustifAI Consortium meeting, hosted by Siemens, Belgium",
+      date: "Feb 2026",
+      type: "Oral presentation",
+      links: [],
+    },
+  ],
   publications: [
     {
       title:
