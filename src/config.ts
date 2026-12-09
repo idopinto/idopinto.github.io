@@ -97,16 +97,6 @@ export const siteConfig = {
       links: [{ label: "Register", href: "https://luma.com/doaes6za" }],
     },
     {
-      title: "Not All Invariants Are Equal: Curating Training Data to Accelerate Program Verification with SLMs",
-      venue: "ICML 2026, Seoul",
-      date: "Jul 2026",
-      type: "Poster",
-      links: [
-        { label: "ICML page", href: "https://icml.cc/virtual/2026/poster/62571" },
-        { label: "Poster", href: "https://icml.cc/media/PosterPDFs/ICML%202026/62571.png?t=1784624842.54576" },
-      ],
-    },
-    {
       title: "Thesis research: LLMs for program verification",
       venue: "RobustifAI Consortium meeting, hosted by Siemens, Belgium",
       date: "Feb 2026",
@@ -170,10 +160,8 @@ export const siteConfig = {
       title: "Graduate Researcher (M.Sc. Thesis), Prof. Guy Katz's lab",
       dateRange: "2024 - 2026",
       bullets: [
-        "Led an LLMs-for-program-verification project end-to-end with VMware Research, from data pipeline to training, evaluation and an ICML 2026 paper.",
-        "Built WONDA, a data curation pipeline (AST-based normalization, LLM-based invariant simplification, formal checks) producing 7,284 high-quality training examples.",
-        "Fine-tuned small language models: on hard InvBench cases, Qwen3-14B matched GPT-5.2 and Qwen3-4B matched GPT-OSS-120B in end-to-end verification time.",
-        "Built a verifier-in-the-loop LLM agent for Dafny code repair, reaching 62.4% on 497 DafnyBench programs.",
+        "Led an LLMs-for-program-verification project with VMware Research end-to-end: data curation pipeline, fine-tuning, evaluation, and an ICML 2026 paper (see Publications).",
+        "Fine-tuned small language models that matched much larger ones in end-to-end verification time on hard cases (Qwen3-14B vs. GPT-5.2, Qwen3-4B vs. GPT-OSS-120B).",
       ],
     },
     {
@@ -199,8 +187,6 @@ export const siteConfig = {
       dateRange: "2024 - 2026",
       achievements: [
         "Advised by Prof. Guy Katz; GPA 97.7 (Cum Laude)",
-        "First author of \"Not All Invariants Are Equal\" accepted for poster presentation @ ICML (Seoul, July 2026)",
-        "Delivered oral presentation of thesis research @ the RobustifAI Consortium (Siemens, Belgium, Feb 2026)",
       ],
       coursework: [
         "Advanced Machine Learning",
