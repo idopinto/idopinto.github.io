@@ -111,6 +111,8 @@ export const siteConfig = {
       venue: "RobustifAI Consortium meeting, hosted by Siemens, Belgium",
       date: "Feb 2026",
       type: "Oral presentation",
+      image: "talk_robustifai_belgium.jpg",
+      imageAlt: "Ido Pinto presenting his thesis research at the RobustifAI meeting in Belgium",
       links: [],
     },
   ],
