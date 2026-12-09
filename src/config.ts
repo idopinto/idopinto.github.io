@@ -2,8 +2,8 @@ export const siteConfig = {
   name: "Ido Pinto",
   title: "AI/ML Research Engineer",
   availability: [
-    "I'll be at ICML 2026 in Seoul 🇰🇷. If you're there too, let's connect!",
-    "btw, I'm open to work :)",
+    { text: "🎤 Upcoming talk: Accelerating Program Verification with Small Language Models · Dec 20, 2026, online. Join here", href: "https://luma.com/doaes6za" },
+    "Looking for my next role as an AI/ML research engineer. Let's talk!",
   ],
   description: "Portfolio website of Ido Pinto",
   accentColor: "#475569",
