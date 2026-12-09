@@ -16,9 +16,9 @@ export const siteConfig = {
     huggingface: "https://huggingface.co/idopinto",
   },
   aboutMe: [
-    "M.Sc. in CS from HUJI, advised by Prof. Guy Katz. Interested in LLMs and their applications to formal methods and program verification.",
-    "Through my research I've gotten hands-on with the full ML lifecycle. I built a scalable data pipeline for loop invariant generation (accepted @ ICML 2026!). I care a lot about evals, observability, and reproducibility.",
-    "These days I'm into RL, LLM inference optimization, and building reliable and useful AI agents. I like bridging research to production, turning ideas that work in a notebook into systems that actually ship. If anything interests you, reach out!",
+    "M.Sc. in CS from HUJI, advised by Prof. Guy Katz. My thesis was about getting small language models to help verify programs faster, and it turned into an ICML 2026 paper.",
+    "Along the way I built the whole loop myself: data pipelines, training and evals.",
+    "These days I'm into RL, evals and fast inference, and building agents reliable enough to actually ship. Looking for my next role, so if that sounds like your team, reach out.",
   ],
   skillCategories: [
     {
