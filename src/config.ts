@@ -114,7 +114,7 @@ export const siteConfig = {
         "Ido Pinto, Yizhak Yisrael Elboher, Haoze Wu, Nina Narodytska, Guy Katz",
       venue: "ICML 2026 (Poster)",
       links: {
-        paper: "https://arxiv.org/abs/2603.15510",
+        paper: "https://proceedings.mlr.press/v306/pinto26a.html",
         projectPage: "https://idopinto.github.io/wonda-project-page/",
         code: "https://github.com/idopinto/wonda",
         models: "https://huggingface.co/collections/idopinto/wonda-models",
