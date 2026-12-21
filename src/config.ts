@@ -2,7 +2,7 @@ export const siteConfig = {
   name: "Ido Pinto",
   title: "AI/ML Research Engineer",
   availability: [
-    { text: "🎤 Upcoming talk: Accelerating Program Verification with Small Language Models · Dec 20, 2026, online. Join here", href: "https://luma.com/doaes6za" },
+    { text: "🎤 Watch my AI Maven talk on WONDA", href: "https://ai.code-maven.com/accelerating-program-verification-with-small-language-models" },
     "Looking for my next role as an AI/ML research engineer. Let's talk!",
   ],
   description: "Portfolio website of Ido Pinto",
@@ -93,8 +93,8 @@ export const siteConfig = {
       title: "Accelerating Program Verification with Small Language Models",
       venue: "Code-Maven (online, Zoom)",
       date: "Dec 2026",
-      type: "Upcoming talk",
-      links: [{ label: "Register", href: "https://luma.com/doaes6za" }],
+      type: "Recorded talk",
+      links: [{ label: "Watch talk", href: "https://ai.code-maven.com/accelerating-program-verification-with-small-language-models" }],
     },
     {
       title: "Thesis research: LLMs for program verification",
