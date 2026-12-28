@@ -120,6 +120,13 @@ export const siteConfig = {
         models: "https://huggingface.co/collections/idopinto/wonda-models",
         data: "https://huggingface.co/collections/idopinto/wonda-datasets",
       },
+      video: {
+        src: "invariant_called_wonda.mp4",
+        poster: "invariant_called_wonda.jpg",
+        captions: "invariant_called_wonda.vtt",
+        title: "An Invariant Called Wonda",
+        caption: "The paper as a four-minute cartoon, with fish.",
+      },
     },
   ],
   projects: [

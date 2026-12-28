@@ -1,0 +1,217 @@
+WEBVTT
+
+00:01.000 --> 00:05.971
+An Invariant, called Wonda. A fish tale, about program verification.
+
+00:08.800 --> 00:11.616
+This is a goldfish. She lives in a loop.
+
+00:12.116 --> 00:15.724
+Every lap, she eats five flakes, and blows three bubbles.
+
+00:15.724 --> 00:17.940
+When the flakes run out, she stops.
+
+00:18.840 --> 00:21.101
+As a program, it looks like this.
+
+00:21.501 --> 00:23.033
+And here is the question.
+
+00:23.033 --> 00:27.197
+When she stops, are there more bubbles than flakes? Can we prove it?
+
+00:27.697 --> 00:29.547
+GOLDFISH: Prove it? I can't remember lunch!
+
+00:31.467 --> 00:36.451
+For proofs, we call a verifier. This one is the Automizer. It is rigorous.
+
+00:36.451 --> 00:39.616
+It is tireless. It has never, once, been brief.
+
+00:40.216 --> 00:42.832
+AUTOMIZER: To prove a loop, I need an invariant.
+
+00:43.182 --> 00:47.825
+AUTOMIZER: A fact that is true before the first lap, and still true after every lap.
+
+00:48.325 --> 00:49.810
+AUTOMIZER: I have prepared one.
+
+00:51.310 --> 00:57.403
+AUTOMIZER: Open parenthesis. Open parenthesis. Open parenthesis. Open parenthesis.
+
+00:57.853 --> 01:00.371
+Twenty two parentheses later.
+
+01:00.971 --> 01:02.241
+AUTOMIZER: Thirty six is at most y, and thirty six is at most x.
+
+01:02.241 --> 01:03.607
+AUTOMIZER: Or, twenty one is at most y, and forty five is at most x.
+
+01:03.607 --> 01:04.974
+AUTOMIZER: Or, twenty one is at most x, and sixty five is at most y.
+
+01:04.974 --> 01:05.621
+AUTOMIZER: Or, forty two is at most x.
+
+01:05.671 --> 01:09.165
+Six hundred and three characters. Twenty one cases.
+
+01:09.165 --> 01:12.455
+One for the start, and one for every single lap.
+
+01:12.905 --> 01:16.830
+It is not wrong. But it is not an insight. It is a diary.
+
+01:19.133 --> 01:23.208
+Meanwhile, a school of small language models would love to help.
+
+01:23.558 --> 01:28.377
+If they could guess a good invariant, the Automizer could skip the hard part.
+
+01:28.377 --> 01:31.131
+But first, they need examples to learn from.
+
+01:31.731 --> 01:33.438
+So. Let them eat diary.
+
+01:36.138 --> 01:37.514
+4B: Open parenthesis.
+
+01:38.214 --> 01:39.798
+They did learn a little.
+
+01:39.798 --> 01:44.614
+But the 4B's valid answers fell, from ninety nine percent, to eighty one.
+
+01:46.933 --> 01:49.004
+WONDA: Not all invariants are equal, darling.
+
+01:49.504 --> 01:52.448
+This is Wonda. She runs the school kitchen.
+
+01:53.148 --> 01:54.494
+WONDA: Step one. We peel.
+
+01:55.194 --> 01:59.359
+WONDA: Off with the parentheses. Off with the casts. And what is this? x equals x?
+
+01:59.359 --> 02:01.136
+WONDA: Oh, thank you. Very informative.
+
+02:01.636 --> 02:03.727
+Same meaning. A quarter lighter.
+
+02:04.627 --> 02:06.097
+WONDA: Step two. We reduce.
+
+02:06.597 --> 02:11.461
+For this, she hired an octopus. A large language model, with eight arms.
+
+02:11.961 --> 02:14.817
+OCTOPUS: Four arms. Four drafts.
+
+02:15.317 --> 02:16.497
+WONDA: And the other four?
+
+02:17.297 --> 02:18.753
+OCTOPUS: Thinking.
+
+02:20.467 --> 02:22.641
+WONDA: Step three. We never trust the octopus.
+
+02:23.241 --> 02:26.499
+So the Automizer tastes every draft. Is it true?
+
+02:26.499 --> 02:29.961
+Is it enough to prove the claim? And, is it faster?
+
+02:30.861 --> 02:32.602
+AUTOMIZER: False, after one lap.
+
+02:34.102 --> 02:35.566
+AUTOMIZER: True. And useless.
+
+02:37.066 --> 02:39.127
+AUTOMIZER: True. Enough. Still slow.
+
+02:40.727 --> 02:41.466
+AUTOMIZER: Oh.
+
+02:42.266 --> 02:43.709
+AUTOMIZER: Oh, that is good.
+
+02:45.633 --> 02:48.210
+Look. Three more bubbles, adds fifteen.
+
+02:48.210 --> 02:50.720
+Five fewer flakes, takes fifteen away.
+
+02:50.720 --> 02:53.164
+So the total is always three hundred.
+
+02:53.664 --> 02:58.447
+And when the flakes run out, that means sixty bubbles. Sixty beats zero.
+
+02:58.447 --> 02:58.912
+Proved.
+
+02:59.812 --> 03:02.983
+AUTOMIZER: Twice as fast. And I did not need to breathe.
+
+03:03.783 --> 03:06.412
+Only grades two and three make the menu.
+
+03:06.412 --> 03:10.289
+Seven thousand, two hundred and eighty four golden samples.
+
+03:11.700 --> 03:13.705
+And the small fry ate well.
+
+03:15.105 --> 03:20.515
+On the hard exam, the 4B went from twenty three percent correct, to forty four.
+
+03:20.515 --> 03:23.255
+Llama, from fifteen, to over forty five.
+
+03:24.055 --> 03:27.063
+The 0.6B also attended.
+
+03:27.513 --> 03:28.513
+0.6B: I liked lunch!
+
+03:31.333 --> 03:35.520
+BIG FISH: Small fry. I could swallow you whole.
+
+03:36.120 --> 03:37.651
+4B: That's called distillation.
+
+03:38.651 --> 03:44.219
+On total verification time, the 4B ties with a model thirty times its size.
+
+03:45.119 --> 03:50.466
+And the 14B ties with GPT-5.2. Which is still right more often.
+
+03:50.466 --> 03:52.842
+But the clock does not care.
+
+03:54.867 --> 03:59.538
+So. Do not feed small models everything a big machine says. Peel it.
+
+03:59.538 --> 04:01.736
+Reduce it. Check it. Then serve.
+
+04:02.736 --> 04:04.416
+GOLDFISH: So, were there more bubbles?
+
+04:04.766 --> 04:06.029
+WONDA: Always, darling.
+
+04:06.629 --> 04:07.780
+GOLDFISH: More than what?
+
+04:16.000 --> 04:20.344
+AUTOMIZER: Close parenthesis. Close parenthesis. Close parenthesis.

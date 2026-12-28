@@ -1,5 +1,6 @@
 ---
 import { siteConfig } from "../config";
+import { withBase } from "../utils/withBase";
 const hasPublications =
   siteConfig.publications && siteConfig.publications.length > 0;
 
@@ -70,6 +71,36 @@ const linkLabels: Record<string, string> = {
                       </span>
                     ))}
                   </div>
+                )}
+
+                {publication.video && (
+                  <figure class="mt-6 max-w-2xl">
+                    <video
+                      controls
+                      playsinline
+                      preload="none"
+                      poster={withBase(publication.video.poster)}
+                      aria-label={publication.video.title}
+                      class="w-full aspect-video rounded-lg border border-gray-200"
+                    >
+                      <source
+                        src={withBase(publication.video.src)}
+                        type="video/mp4"
+                      />
+                      <track
+                        kind="captions"
+                        src={withBase(publication.video.captions)}
+                        srclang="en"
+                        label="English"
+                      />
+                    </video>
+                    <figcaption class="mt-2 text-xs sm:text-sm text-gray-500">
+                      <span class="font-medium text-gray-900">
+                        {publication.video.title}.
+                      </span>{" "}
+                      {publication.video.caption}
+                    </figcaption>
+                  </figure>
                 )}
               </article>
             );
