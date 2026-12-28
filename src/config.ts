@@ -125,7 +125,7 @@ export const siteConfig = {
         poster: "invariant_called_wonda.jpg",
         captions: "invariant_called_wonda.vtt",
         title: "An Invariant Called Wonda",
-        caption: "The paper as a four-minute cartoon, with fish.",
+        caption: "The paper as a four-minute cartoon built with Claude Opus 5.6",
       },
     },
   ],
