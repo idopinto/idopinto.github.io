@@ -1,0 +1,36 @@
+---
+import type { ResearchItem } from "../config";
+import { siteConfig } from "../config";
+import LinkRow from "./LinkRow.astro";
+import WondaExample from "./WondaExample.astro";
+
+interface Props {
+  item: ResearchItem;
+}
+
+const { item } = Astro.props;
+const publication = item.publication!;
+const authors = publication.authors.split(", ");
+---
+
+<p>
+  {
+    authors.map((author, i) => (
+      <Fragment>
+        <span class={author === siteConfig.name ? "font-medium" : "text-muted"}>{author}</span>
+        {i < authors.length - 1 && <span class="-ml-[0.25em] text-muted">, </span>}
+      </Fragment>
+    ))
+  }
+</p>
+<p class="text-muted"><em>{publication.venue}</em>, {publication.note}</p>
+{item.slug === "wonda" ? <WondaExample /> : <div class="h-2" />}
+<LinkRow links={item.links} />
+<details class="mb-3">
+  <summary class="inline-flex min-h-11 cursor-pointer list-none items-center text-base text-muted hover:text-ink">
+    BibTeX
+  </summary>
+  <pre
+    tabindex="0"
+    class="mt-1 mb-3 overflow-x-auto rounded-md border border-line p-4 font-mono text-sm/[1.6]">{publication.bibtex}</pre>
+</details>

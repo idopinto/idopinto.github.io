@@ -1,0 +1,42 @@
+---
+import Layout from "../../layouts/Layout.astro";
+import PageTitle from "../../components/PageTitle.astro";
+import Citation from "../../components/Citation.astro";
+import LinkRow from "../../components/LinkRow.astro";
+import { siteConfig } from "../../config";
+import { withBase } from "../../utils/withBase";
+
+const publications = siteConfig.research.filter((item) => item.publication);
+const reports = siteConfig.research.filter((item) => !item.publication);
+---
+
+<Layout title="Research" description="Publications and technical reports by Ido Pinto.">
+  <PageTitle>Research</PageTitle>
+  <section>
+    <h2 class="mb-4 text-base text-muted">Publications</h2>
+    {
+      publications.map((item) => (
+        <article class="border-t border-line pt-7 pb-2">
+          <h3 class="mb-2.5 text-xl/[1.35] font-medium tracking-[-0.015em] text-pretty">
+            <a href={withBase(`research/${item.slug}/`)}>{item.title ?? item.name}</a>
+          </h3>
+          <Citation item={item} />
+        </article>
+      ))
+    }
+  </section>
+  <section>
+    <h2 class="mt-16 mb-4 text-base text-muted">Technical reports</h2>
+    {
+      reports.map((item) => (
+        <article class="border-t border-line pt-6 pb-3.5">
+          <h3 class="mb-1 text-[17px]/[1.3] font-medium tracking-[-0.02em]">
+            <a href={withBase(`research/${item.slug}/`)}>{item.name}</a>
+          </h3>
+          <p class="mb-1 text-base text-pretty text-muted">{item.summary}</p>
+          <LinkRow links={item.links} />
+        </article>
+      ))
+    }
+  </section>
+</Layout>

@@ -1,5 +1,70 @@
 @import "tailwindcss";
 
+:root {
+  color-scheme: light;
+  --bg: #fdfdfd;
+  --ink: #111;
+  --muted: #6b6b6b;
+  --line: #e4e4e4;
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --bg: #0e0e0e;
+  --ink: #f2f2f2;
+  --muted: #969696;
+  --line: #2a2a2a;
+}
+
+/* Follows the system when JavaScript is off. */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme]) {
+    color-scheme: dark;
+    --bg: #0e0e0e;
+    --ink: #f2f2f2;
+    --muted: #969696;
+    --line: #2a2a2a;
+  }
+}
+
+@theme inline {
+  --color-bg: var(--bg);
+  --color-ink: var(--ink);
+  --color-muted: var(--muted);
+  --color-line: var(--line);
+  --font-sans: Geist, Inter, system-ui, sans-serif;
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+}
+
 body {
-  font-family: 'IBM Plex Mono', monospace;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--font-sans);
+  font-size: 17px;
+  line-height: 1.6;
+}
+
+:is(a, button, summary, pre, [tabindex]):focus-visible {
+  outline: 2px solid var(--ink);
+  outline-offset: 4px;
+}
+
+.prose-links a {
+  color: var(--ink);
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 4px;
+}
+
+summary::-webkit-details-marker {
+  display: none;
+}
+
+summary::after {
+  content: "+";
+  margin-left: 8px;
+}
+
+details[open] summary::after {
+  content: "\2212";
 }

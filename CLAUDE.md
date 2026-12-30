@@ -4,14 +4,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## Project Overview
 
-This is a modern, minimalist portfolio template built with Astro and Tailwind CSS v4. It's designed to be easily customizable through a single configuration file while maintaining a clean, professional appearance.
-
-## Tech Stack
-
-- **Astro**: Static site generator
-- **Tailwind CSS v4**: Utility-first CSS framework using the new @tailwindcss/vite plugin
-- **TypeScript**: For type-safe configuration
-- **Tabler Icons**: Icon library
+Ido Pinto's personal site (idopinto.com), built with Astro and Tailwind CSS v4. The look is minimal: one narrow column, black, white and gray, one sans-serif font, light and dark.
 
 ## Development Commands
 
@@ -21,44 +14,25 @@ npm run build     # Build for production
 npm run preview   # Preview production build
 ```
 
+No linting or testing framework is configured. Pushing to `master` deploys to GitHub Pages.
+
 ## Architecture
 
-The project follows a component-based architecture with all customization centralized in `src/config.ts`:
+- **`src/config.ts`**: all text and links. Edit this to add a project or a paper.
+- **`src/pages/`**: `index` (about and selected work), `research/` (list plus one page per item), `portfolio`, `cv/`.
+- **`src/layouts/Layout.astro`**: head, menu, footer and the theme script.
+- **`src/components/`**: shared pieces.
+- **`src/utils/cv.ts`**: draws the CV page from the PDF at build time.
 
-- **Components** (`src/components/`): Individual Astro components for each section (Hero, About, Projects, Experience, Education, Header, Footer)
-- **Main Layout** (`src/pages/index.astro`): Single-page layout that imports all components
-- **Configuration** (`src/config.ts`): Single source of truth for all content and customization
+## Common changes
 
-### Key Architectural Decisions
+- **Add a portfolio project**: add an entry to `portfolio`. `status` and `links` are optional. While the list is empty, the page says "Coming soon".
+- **Add research**: add an entry to `research`. With `publication` it is listed as a paper, without it as a technical report. With `tagline` it also shows on the home page. Its page is created from `slug`.
+- **Update the CV**: replace `public/ido_pinto_cv.pdf`. The CV page follows on the next build.
+- **Links to files in `public/`** start with `/`.
 
-1. **Single Configuration File**: All content is managed through `src/config.ts` to make customization simple
-2. **Conditional Rendering**: Sections automatically hide if their data is removed from the config
-3. **Component Independence**: Each section is a self-contained component that reads from the config
-4. **Accent Color System**: Single `accentColor` in config propagates throughout the site via CSS custom properties
+## Conventions
 
-## Important Implementation Details
-
-- The site uses Tailwind CSS v4 with the Vite plugin configuration
-- No linting or testing framework is currently configured
-- All components are in `.astro` format (not React/Vue/etc)
-- The project uses IBM Plex Mono font loaded from Google Fonts
-- Social links in the config are all optional and will conditionally render
-
-## Working with Components
-
-When modifying components:
-1. Components read directly from the imported `siteConfig` object
-2. Use Tailwind utility classes for styling
-3. Maintain the existing monospace font aesthetic
-4. Use Tabler Icons for consistency with existing icons
-
-## Configuration Structure
-
-The `src/config.ts` exports a `siteConfig` object with these sections:
-- Basic info: name, title, description, accentColor
-- Social links: email, linkedin, twitter, github (all optional)
-- aboutMe: string
-- skills: string[]
-- projects: array of {name, description, link, skills}
-- experience: array of {company, title, dateRange, bullets}
-- education: array of {school, degree, dateRange, achievements}
+- Use Tailwind utilities with the color tokens `bg`, `ink`, `muted` and `line` from `src/styles/global.css`, so dark mode works.
+- Use Tabler Icons for new icons.
+- Wrap internal paths in `withBase()`.

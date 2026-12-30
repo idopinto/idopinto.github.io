@@ -1,0 +1,51 @@
+---
+import Layout from "../../layouts/Layout.astro";
+import BackLink from "../../components/BackLink.astro";
+import { siteConfig } from "../../config";
+import { getCvPages } from "../../utils/cv";
+import { withBase } from "../../utils/withBase";
+
+const pages = await getCvPages();
+const host = Astro.site!.host.replace(/^www\./, "");
+const isHome = (href: string) => {
+  const url = new URL(href);
+  return url.host.replace(/^www\./, "") === host && url.pathname === "/";
+};
+---
+
+<Layout title="CV" description="CV of Ido Pinto.">
+  <h1 class="sr-only">CV</h1>
+  <div class="flex items-center justify-between pt-10 pb-4">
+    <BackLink href={withBase("")}>Back</BackLink>
+    <a
+      href={withBase(siteConfig.cv)}
+      class="inline-flex min-h-11 items-center gap-2 text-base text-muted hover:text-ink"
+    >
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M12 4v12M6 11l6 6 6-6M5 20h14"></path>
+      </svg>
+      PDF
+    </a>
+  </div>
+  {
+    pages.map((page) => (
+      <div class="relative mb-4 overflow-hidden rounded-lg border border-line bg-white">
+        <img
+          src={withBase(`cv/${page.number}.webp`)}
+          width={page.width}
+          height={page.height}
+          alt={page.text}
+          class="h-auto w-full"
+        />
+        {page.links.map((link) => (
+          <a
+            href={isHome(link.href) ? withBase("") : link.href}
+            aria-label={link.href.replace(/^(https?:\/\/(www\.)?|mailto:|tel:)/, "")}
+            class="absolute"
+            style={`left:${link.left}%;top:${link.top}%;width:${link.width}%;height:${link.height}%`}
+          />
+        ))}
+      </div>
+    ))
+  }
+</Layout>

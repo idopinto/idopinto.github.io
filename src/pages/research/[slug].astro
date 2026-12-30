@@ -1,0 +1,52 @@
+---
+import Layout from "../../layouts/Layout.astro";
+import BackLink from "../../components/BackLink.astro";
+import Citation from "../../components/Citation.astro";
+import LinkRow from "../../components/LinkRow.astro";
+import { siteConfig } from "../../config";
+import { withBase } from "../../utils/withBase";
+
+export function getStaticPaths() {
+  return siteConfig.research.map((item) => ({ params: { slug: item.slug }, props: { item } }));
+}
+
+const { item } = Astro.props;
+---
+
+<Layout title={item.name} description={item.tagline ?? item.summary}>
+  <article class="pt-18">
+    <BackLink href={withBase("research/")}>Research</BackLink>
+    <h1 class="mt-5 mb-4 text-[28px]/[1.25] font-medium tracking-[-0.025em] text-pretty">
+      {item.title ?? item.name}
+    </h1>
+    {item.publication && <Citation item={item} />}
+    {item.publication && <h2 class="mt-12 mb-4 text-base text-muted">Summary</h2>}
+    <div class="flex flex-col gap-4 text-pretty">
+      {[item.summary, ...item.details].map((paragraph) => <p>{paragraph}</p>)}
+    </div>
+    {
+      item.slug === "wonda" && (
+        <figure class="mt-8 mb-3">
+          <div
+            tabindex="0"
+            role="region"
+            aria-label="Wonda pipeline diagram"
+            class="overflow-x-auto rounded-lg border border-line bg-white p-3"
+          >
+            <img
+              src={withBase("wonda_pipeline.png")}
+              width="1800"
+              height="513"
+              alt="The Wonda pipeline: a verifier output is normalized, simplified by an LLM into several candidates, checked for syntax, correctness and sufficiency, graded, and kept if the grade is 2 or higher."
+              class="h-auto w-full max-w-none min-w-[640px]"
+            />
+          </div>
+          <figcaption class="mt-4 text-sm text-muted">
+            The full pipeline. Only invariants graded 2 or higher are kept for training.
+          </figcaption>
+        </figure>
+      )
+    }
+    {!item.publication && <div class="mt-4"><LinkRow links={item.links} /></div>}
+  </article>
+</Layout>

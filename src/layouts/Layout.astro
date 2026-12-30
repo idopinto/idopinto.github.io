@@ -1,0 +1,64 @@
+---
+import Header from "../components/Header.astro";
+import SocialLinks from "../components/SocialLinks.astro";
+import { siteConfig } from "../config";
+import { withBase } from "../utils/withBase";
+import "../styles/global.css";
+
+interface Props {
+  title?: string;
+  description?: string;
+  /** The home page shows the photo and links at the top instead. */
+  hideFooter?: boolean;
+}
+
+const { title, description = siteConfig.description, hideFooter = false } = Astro.props;
+const pageTitle = title ? `${title} - ${siteConfig.name}` : `${siteConfig.name} - ${siteConfig.title}`;
+const url = new URL(Astro.url.pathname, Astro.site);
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{pageTitle}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={url} />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content={pageTitle} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={url} />
+    <meta property="og:image" content={new URL(withBase(siteConfig.photo), Astro.site)} />
+    <link rel="icon" type="image/svg+xml" href={withBase("favicon.svg")} />
+    <meta name="generator" content={Astro.generator} />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500&display=swap"
+      rel="stylesheet"
+    />
+    <script is:inline>
+      // Runs before the page is drawn, so it never flashes the wrong theme.
+      (() => {
+        let saved;
+        try {
+          saved = localStorage.getItem("theme");
+        } catch {}
+        const dark = matchMedia("(prefers-color-scheme: dark)").matches;
+        document.documentElement.dataset.theme = saved || (dark ? "dark" : "light");
+      })();
+    </script>
+  </head>
+  <body>
+    <div class="mx-auto max-w-[728px] px-6">
+      <Header />
+      <main><slot /></main>
+      {hideFooter ? <div class="h-18" /> : (
+        <footer class="pt-18 pb-12">
+          <SocialLinks />
+        </footer>
+      )}
+    </div>
+  </body>
+</html>
