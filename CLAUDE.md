@@ -4,7 +4,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## Project Overview
 
-Ido Pinto's personal site (idopinto.com), built with Astro and Tailwind CSS v4. The look is minimal: one narrow column, black, white and gray, one sans-serif font, light and dark.
+Ido Pinto's personal site (idopinto.com), built with Astro and Tailwind CSS v4. The look is minimal: one narrow column, one sans-serif font, a cream light theme and a near-black dark theme.
 
 ## Development Commands
 

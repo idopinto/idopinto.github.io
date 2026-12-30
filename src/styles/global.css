@@ -2,10 +2,10 @@
 
 :root {
   color-scheme: light;
-  --bg: #fdfdfd;
-  --ink: #111;
-  --muted: #6b6b6b;
-  --line: #e4e4e4;
+  --bg: #faf6ec;
+  --ink: #1a1814;
+  --muted: #696256;
+  --line: #e6dfcf;
 }
 
 :root[data-theme="dark"] {
