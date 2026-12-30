@@ -3,7 +3,7 @@ import { siteConfig } from "../config";
 import { withBase } from "../utils/withBase";
 
 interface Props {
-  /** Bigger photo, stacked above the links on phones. Used on the home page. */
+  /** Bigger photo on wide screens. Used on the home page. */
   large?: boolean;
 }
 
@@ -11,65 +11,61 @@ const { large = false } = Astro.props;
 const { social, name, photo } = siteConfig;
 ---
 
-<div
-  class:list={[
-    "flex text-base",
-    large ? "flex-col items-start gap-3 sm:flex-row sm:items-center sm:gap-4" : "items-center gap-5",
-  ]}
->
+<!-- On phones the links are icons only, so everything fits in one row. -->
+<div class:list={["flex items-center gap-3 text-base", large ? "md:gap-4" : "md:gap-5"]}>
   <img
     src={withBase(photo)}
     alt={name}
     width="240"
     height="240"
-    class:list={["flex-none rounded-full", large ? "size-16" : "size-14"]}
+    class:list={["size-14 flex-none rounded-full", large && "md:size-16"]}
   />
-  <div class="flex flex-wrap gap-x-3.5 text-muted">
+  <div class="flex grow justify-between text-muted max-md:max-w-72 md:grow-0 md:flex-wrap md:justify-start md:gap-x-3.5">
     {
       social.email && (
-        <a href={`mailto:${social.email}`} class="inline-flex min-h-11 items-center gap-1.5 hover:text-ink">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="flex-none"><path d="M3 7a2 2 0 0 1 2 -2h14a2 2 0 0 1 2 2v10a2 2 0 0 1 -2 2h-14a2 2 0 0 1 -2 -2v-10z"></path><path d="M3 7l9 6l9 -6"></path></svg>
-          Email
+        <a href={`mailto:${social.email}`} class="inline-flex min-h-11 items-center gap-1.5 hover:text-ink max-md:grow max-md:justify-center">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="size-[22px] flex-none md:size-[18px]"><path d="M3 7a2 2 0 0 1 2 -2h14a2 2 0 0 1 2 2v10a2 2 0 0 1 -2 2h-14a2 2 0 0 1 -2 -2v-10z"></path><path d="M3 7l9 6l9 -6"></path></svg>
+          <span class="max-md:sr-only">Email</span>
         </a>
       )
     }
     {
       social.scholar && (
-        <a href={social.scholar} class="inline-flex min-h-11 items-center gap-1.5 hover:text-ink">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="flex-none"><path d="M22 9l-10 -4l-10 4l10 4l10 -4v6"></path><path d="M6 10.6v5.4a6 3 0 0 0 12 0v-5.4"></path></svg>
-          Google Scholar
+        <a href={social.scholar} class="inline-flex min-h-11 items-center gap-1.5 hover:text-ink max-md:grow max-md:justify-center">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="size-[22px] flex-none md:size-[18px]"><path d="M22 9l-10 -4l-10 4l10 4l10 -4v6"></path><path d="M6 10.6v5.4a6 3 0 0 0 12 0v-5.4"></path></svg>
+          <span class="max-md:sr-only">Google Scholar</span>
         </a>
       )
     }
     {
       social.github && (
-        <a href={social.github} class="inline-flex min-h-11 items-center gap-1.5 hover:text-ink">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="flex-none"><path d="M9 19c-4.3 1.4 -4.3 -2.5 -6 -3m12 5v-3.5c0 -1 .1 -1.4 -.5 -2c2.8 -.3 5.5 -1.4 5.5 -6a4.6 4.6 0 0 0 -1.3 -3.2a4.2 4.2 0 0 0 -.1 -3.2s-1.1 -.3 -3.5 1.3a12.3 12.3 0 0 0 -6.2 0c-2.4 -1.6 -3.5 -1.3 -3.5 -1.3a4.2 4.2 0 0 0 -.1 3.2a4.6 4.6 0 0 0 -1.3 3.2c0 4.6 2.7 5.7 5.5 6c-.6 .6 -.6 1.2 -.5 2v3.5"></path></svg>
-          GitHub
+        <a href={social.github} class="inline-flex min-h-11 items-center gap-1.5 hover:text-ink max-md:grow max-md:justify-center">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="size-[22px] flex-none md:size-[18px]"><path d="M9 19c-4.3 1.4 -4.3 -2.5 -6 -3m12 5v-3.5c0 -1 .1 -1.4 -.5 -2c2.8 -.3 5.5 -1.4 5.5 -6a4.6 4.6 0 0 0 -1.3 -3.2a4.2 4.2 0 0 0 -.1 -3.2s-1.1 -.3 -3.5 1.3a12.3 12.3 0 0 0 -6.2 0c-2.4 -1.6 -3.5 -1.3 -3.5 -1.3a4.2 4.2 0 0 0 -.1 3.2a4.6 4.6 0 0 0 -1.3 3.2c0 4.6 2.7 5.7 5.5 6c-.6 .6 -.6 1.2 -.5 2v3.5"></path></svg>
+          <span class="max-md:sr-only">GitHub</span>
         </a>
       )
     }
     {
       social.huggingface && (
-        <a href={social.huggingface} class="inline-flex min-h-11 items-center gap-1.5 hover:text-ink">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" class="flex-none"><path d="M12 0C5.373 0 0 5.373 0 12c0 6.627 5.373 12 12 12s12-5.373 12-12C24 5.373 18.627 0 12 0zm0 2.4c5.302 0 9.6 4.298 9.6 9.6 0 5.302-4.298 9.6-9.6 9.6S2.4 17.302 2.4 12 6.698 2.4 12 2.4zM8.4 9.6a1.2 1.2 0 100 2.4 1.2 1.2 0 000-2.4zm7.2 0a1.2 1.2 0 100 2.4 1.2 1.2 0 000-2.4zM7.8 14.4c.96 1.44 2.64 2.4 4.2 2.4s3.24-.96 4.2-2.4c.24-.36.72-.48 1.08-.24.36.24.48.72.24 1.08-1.2 1.8-3.24 3-5.52 3s-4.32-1.2-5.52-3c-.24-.36-.12-.84.24-1.08.36-.24.84-.12 1.08.24z"></path></svg>
-          Hugging Face
+        <a href={social.huggingface} class="inline-flex min-h-11 items-center gap-1.5 hover:text-ink max-md:grow max-md:justify-center">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" class="size-[22px] flex-none md:size-[18px]"><path d="M12 0C5.373 0 0 5.373 0 12c0 6.627 5.373 12 12 12s12-5.373 12-12C24 5.373 18.627 0 12 0zm0 2.4c5.302 0 9.6 4.298 9.6 9.6 0 5.302-4.298 9.6-9.6 9.6S2.4 17.302 2.4 12 6.698 2.4 12 2.4zM8.4 9.6a1.2 1.2 0 100 2.4 1.2 1.2 0 000-2.4zm7.2 0a1.2 1.2 0 100 2.4 1.2 1.2 0 000-2.4zM7.8 14.4c.96 1.44 2.64 2.4 4.2 2.4s3.24-.96 4.2-2.4c.24-.36.72-.48 1.08-.24.36.24.48.72.24 1.08-1.2 1.8-3.24 3-5.52 3s-4.32-1.2-5.52-3c-.24-.36-.12-.84.24-1.08.36-.24.84-.12 1.08.24z"></path></svg>
+          <span class="max-md:sr-only">Hugging Face</span>
         </a>
       )
     }
     {
       social.linkedin && (
-        <a href={social.linkedin} class="inline-flex min-h-11 items-center gap-1.5 hover:text-ink">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="flex-none"><path d="M8 11v5"></path><path d="M8 8v.01"></path><path d="M12 16v-5"></path><path d="M16 16v-3a2 2 0 1 0 -4 0"></path><path d="M3 7a4 4 0 0 1 4 -4h10a4 4 0 0 1 4 4v10a4 4 0 0 1 -4 4h-10a4 4 0 0 1 -4 -4z"></path></svg>
-          LinkedIn
+        <a href={social.linkedin} class="inline-flex min-h-11 items-center gap-1.5 hover:text-ink max-md:grow max-md:justify-center">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="size-[22px] flex-none md:size-[18px]"><path d="M8 11v5"></path><path d="M8 8v.01"></path><path d="M12 16v-5"></path><path d="M16 16v-3a2 2 0 1 0 -4 0"></path><path d="M3 7a4 4 0 0 1 4 -4h10a4 4 0 0 1 4 4v10a4 4 0 0 1 -4 4h-10a4 4 0 0 1 -4 -4z"></path></svg>
+          <span class="max-md:sr-only">LinkedIn</span>
         </a>
       )
     }
     {
       social.x && (
-        <a href={social.x} class="inline-flex min-h-11 items-center gap-1.5 hover:text-ink">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="flex-none"><path d="M4 4l11.733 16h4.267l-11.733 -16z"></path><path d="M4 20l6.768 -6.768m2.46 -2.46l6.772 -6.772"></path></svg>
-          X
+        <a href={social.x} class="inline-flex min-h-11 items-center gap-1.5 hover:text-ink max-md:grow max-md:justify-center">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="size-[22px] flex-none md:size-[18px]"><path d="M4 4l11.733 16h4.267l-11.733 -16z"></path><path d="M4 20l6.768 -6.768m2.46 -2.46l6.772 -6.772"></path></svg>
+          <span class="max-md:sr-only">X</span>
         </a>
       )
     }

@@ -14,7 +14,7 @@ const { item } = Astro.props;
 ---
 
 <Layout title={item.name} description={item.tagline ?? item.summary}>
-  <article class="pt-18">
+  <article class="pt-4 sm:pt-18">
     <BackLink href={withBase("research/")}>Research</BackLink>
     <h1 class="mt-5 mb-4 text-[28px]/[1.25] font-medium tracking-[-0.025em] text-pretty">
       {item.title ?? item.name}
