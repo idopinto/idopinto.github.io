@@ -115,9 +115,9 @@ const portfolio: Project[] = [];
 
 export const siteConfig = {
   name: me,
-  title: "AI/ML Research Engineer",
+  title: "AI Research Engineer",
   description:
-    "Ido Pinto, AI/ML research engineer. Small language models, evals, and agents.",
+    "Ido Pinto, AI research engineer. Small language models, evals, and agents.",
   photo: "ido_pinto_avatar.png",
   /** The CV page is drawn from this file at build time, so replacing the PDF is enough. */
   cv: "ido_pinto_cv.pdf",
