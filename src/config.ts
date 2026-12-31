@@ -133,7 +133,7 @@ export const siteConfig = {
   about: [
     'I have an M.Sc. in Computer Science from the Hebrew University of Jerusalem, advised by <a href="https://www.katz-lab.com/">Prof. Guy Katz</a>. My thesis was about getting small language models to help verify programs faster, and it turned into an <a href="/research/wonda/">ICML 2026 paper</a>.',
     "Along the way I built the whole loop myself: data pipelines, training and evals.",
-    "These days I'm into RL, evals and fast inference, and building agents reliable enough to actually ship. I'm looking for my next role, so if that sounds like your team, reach out.",
+    "These days I'm into RL, evals and fast inference, and building agents reliable enough to actually ship. I'm looking for my next role as an AI Engineer or Research Engineer, so if that sounds like your team, reach out.",
   ],
   research,
   portfolio,
